@@ -1,0 +1,184 @@
+.adminContainer {
+  /* Aumentamos o padding superior para garantir que fique abaixo do Header global */
+  padding: 2rem;
+  padding-top: 10rem; /* Ajuste este valor conforme a altura do seu Header principal */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.adminHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px; /* Removido rem para evitar quebras em zoom alto */
+  margin-bottom: 2rem;
+  flex-wrap: wrap; /* Permite que os botões quebrem linha em telas pequenas */
+  gap: 1.5rem;
+  background-color: var(--gray-100);
+  padding: 2rem;
+  border-radius: 1rem;
+}
+
+.adminContainer h1 {
+  font-size: clamp(2rem, 5vw, 3rem); /* Fonte fluida */
+  color: var(--primary-contrast-dark);
+  margin: 0;
+}
+
+/* --- ABAS E BOTÕES --- */
+.tabButtons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.tabBtn, .tabActive {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 0.8rem;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.4rem;
+  transition: all 0.2s ease;
+}
+
+.tabBtn {
+  background: #e0e0e0;
+  color: #555;
+}
+
+.tabActive {
+  background: var(--primary);
+  color: #000; /* Cor de contraste */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* --- TABELA E WRAPPER --- */
+.tableWrapper {
+  width: 100%;
+  max-width: 1200px;
+  overflow-x: auto; 
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  margin-bottom: 5rem;
+}
+
+.tableHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.tableHeader h2 {
+  font-size: 2rem;
+  margin: 0;
+  color: #333;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.4rem;
+  min-width: 800px; /* Garante que a tabela não esmague os dados */
+}
+
+.table th {
+  background-color: #f8f9fa;
+  color: #333;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  padding: 1.5rem;
+  text-align: left;
+}
+
+.table td {
+  padding: 1.5rem;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+/* --- BADGES E BOTÕES DE AÇÃO --- */
+.badgePago, .badgePendente {
+  padding: 0.6rem 1.2rem;
+  border-radius: 5rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  display: inline-block;
+}
+
+.badgePago { background-color: #c8e6c9; color: #2e7d32; }
+.badgePendente { background-color: #fff9c4; color: #f57f17; }
+
+.btnConfirm, .btnUndo {
+  padding: 1rem 1.5rem;
+  border-radius: 0.6rem;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1.3rem;
+  transition: transform 0.1s, filter 0.2s;
+}
+
+.btnConfirm { background-color: #4caf50; color: white; }
+.btnUndo { background-color: #ef5350; color: white; }
+
+.btnConfirm:active, .btnUndo:active { transform: scale(0.95); }
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+  .adminContainer {
+    padding: 1rem;
+    padding-top: 9rem;
+  }
+  
+  .adminHeader {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.statusSelect {
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ccc;
+  font-size: 1.2rem;
+  background-color: white;
+  cursor: pointer;
+}
+
+.messageBox input {
+  padding: 0.6rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  width: 100%;
+  font-size: 1.2rem;
+}
+
+.badgePago {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #2e7d32;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.badgePendente {
+  background-color: #fff3e0;
+  color: #ef6c00;
+  border: 1px solid #ef6c00;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+}

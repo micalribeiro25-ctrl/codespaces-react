@@ -1,0 +1,149 @@
+.managerContainer {
+  min-height: 100vh;
+  padding: 12rem 2rem 5rem; /* Espaço generoso para o Header */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #fce4ec; /* Fundo rosado conforme prints */
+}
+
+.managerBox {
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  padding: 2.5rem;
+  max-width: 800px;
+  width: 100%;
+  margin-bottom: 3rem;
+}
+
+.managerTitle {
+  font-size: 2.2rem;
+  color: #a34c5c;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.managerActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.managerInput {
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 0.8rem;
+  font-size: 1.4rem;
+}
+
+.managerButton {
+  grid-column: span 2;
+  background: #a34c5c;
+  color: white;
+  border: none;
+  padding: 1.2rem;
+  border-radius: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1.6rem;
+  margin-top: 1rem;
+}
+
+/* --- LISTAGEM COM MINIATURA --- */
+.managerList {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.managerItem {
+  background: white;
+  padding: 1.2rem;
+  border-radius: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+.productMainInfo {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.thumbWrapper {
+  width: 6rem;
+  height: 6rem;
+  flex-shrink: 0;
+}
+
+.adminThumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.8rem;
+  border: 1px solid #eee;
+}
+
+.noImg {
+  width: 100%;
+  height: 100%;
+  background: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: #999;
+  border-radius: 0.8rem;
+}
+
+.managerItemInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.managerItemInfo strong {
+  font-size: 1.6rem;
+  color: #333;
+}
+
+.managerItemInfo span {
+  color: #2e7d32;
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+
+.managerItemInfo small {
+  color: #777;
+  font-size: 1.1rem;
+}
+
+/* BOTÕES DE AÇÃO */
+.managerItemActions {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.btnEdit, .btnDelete {
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.6rem;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.btnEdit { background: #e3f2fd; color: #1976d2; }
+.btnDelete { background: #ffebee; color: #d32f2f; }
+
+@media (max-width: 600px) {
+  .managerActions { grid-template-columns: 1fr; }
+  .managerButton { grid-column: span 1; }
+  .managerItem { flex-direction: column; align-items: flex-start; }
+  .managerItemActions { margin-top: 1rem; width: 100%; justify-content: flex-end; }
+}

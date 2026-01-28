@@ -1,12 +1,15 @@
+/* --- CONTAINER DA LISTA DE PRODUTOS --- */
 .container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* Aumentado para empurrar o conteúdo abaixo do Header rosa */
-  padding: 10rem 2rem 2rem 2rem; 
+  /* O padding-top deve ser ligeiramente maior que a altura do Header (15rem no PC) */
+  padding: 18rem 2rem 5rem 2rem; 
   width: 100%;
+  box-sizing: border-box;
 }
 
+/* --- BARRA DE PESQUISA (STICKY) --- */
 .searchContainer {
   display: flex;
   justify-content: center;
@@ -14,49 +17,112 @@
   gap: 1.5rem;
   width: 100%;
   max-width: 1200px;
-  margin-bottom: 3rem;
+  margin-bottom: 4rem;
   position: sticky;
-  top: 8rem; /* Gruda logo abaixo do Header */
+  /* Posiciona logo abaixo do Header fixo */
+  top: 15rem; 
   z-index: 10;
+  background-color: var(--background); /* Fundo para não sobrepor produtos ao rolar */
+  padding: 1rem 0;
 }
 
 .searchInput {
   flex: 1;
   max-width: 50rem;
-  padding: 1.2rem;
-  font-size: 1.6rem;
-  border: 2px solid var(--primary);
-  border-radius: 1rem;
+  padding: 1.5rem;
+  font-size: 1.8rem;
+  border: 0.25rem solid var(--primary);
+  border-radius: 1.2rem;
   outline: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: border-color 0.3s;
 }
 
+.searchInput:focus {
+  border-color: var(--primary-dark);
+}
+
+/* --- GRID DE PRODUTOS --- */
 .productList {
   width: 100%;
+  max-width: 1400px; /* Limita largura em monitores ultra-wide */
   display: grid;
   gap: 3rem;
-  /* Reduzido para 28rem para caberem mais colunas lado a lado */
-  grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
+  /* minmax de 250px permite 4 colunas no PC e 1 no Mobile automaticamente */
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   justify-content: center;
+  padding-bottom: 5rem;
 }
 
+/* --- ESTILO DO CARD NA LISTA --- */
 .card {
-  background-color: var(--primary-dark);
-  border-radius: 1.5rem;
+  background-color: var(--gray-100); /* Ajustado para harmonia com o ProductCard */
+  border-radius: 2rem;
   padding: 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
 .card img {
   width: 100%;
-  height: 25rem;
+  height: 22rem;
   object-fit: contain;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .card h3 {
-  font-size: 1.8rem;
+  font-size: 2rem;
   margin: 1rem 0;
+  text-align: center;
+  color: var(--text);
+}
+
+/* --- RESPONSIVIDADE (TABLET E CELULAR) --- */
+
+@media (max-width: 1024px) {
+  .container {
+    padding-top: 14rem; /* Acompanha a redução do Header no Tablet */
+  }
+  .searchContainer {
+    top: 12rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-top: 12rem; /* Acompanha a redução do Header no Mobile */
+  }
+  
+  .searchContainer {
+    top: 10rem;
+    padding: 1rem 1rem;
+    gap: 1rem;
+  }
+
+  .searchInput {
+    font-size: 1.6rem;
+    padding: 1.2rem;
+  }
+
+  .productList {
+    gap: 2rem;
+    /* Em celulares muito pequenos, garante que o card não fique minúsculo */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-top: 10rem;
+  }
+  .searchContainer {
+    top: 8rem;
+  }
+  .productList {
+    grid-template-columns: 1fr; /* Força uma coluna única em telas muito estreitas */
+  }
 }

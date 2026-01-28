@@ -1,93 +1,73 @@
+/* --- HEADER PRINCIPAL (CONTAINER) --- */
 .container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 3rem;
-  height: 15rem;
-  padding: 5rem;
+  gap: 2rem;
+  
+  /* Altura original para PC */
+  height: 15rem; 
+  padding: 0 5%; 
+  
   background-color: var(--primary);
-
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
 }
 
+/* Logo / Título */
 .container h1 {
-  font-size: 5rem;
+  /* Fonte fluida: min 2.5rem, ideal 5vw, max 5rem */
+  font-size: clamp(2.5rem, 5vw, 5rem);
   font-weight: bolder;
   color: var(--background);
+  white-space: nowrap;
 }
 
+/* Wrapper da Imagem do Logo (se houver) */
+.containerImg img {
+  height: auto;
+  width: 100%;
+  max-width: 15rem; /* Ajustado de 20 para 15 para melhor harmonia */
+}
+
+/* --- ÁREA DE AÇÕES (LINKS, CART, ADMIN) --- */
 .actions {
   display: flex;
   align-items: center;
-  justify-items: center;
+  justify-content: flex-end;
   gap: 2rem;
+  flex-wrap: wrap; /* Importante para tablets */
 }
 
 .link {
-  font-size: 2rem;
+  font-size: 1.8rem;
   text-decoration: none;
-  color: var(--primary);
   color: var(--text);
   transition: color 0.3s;
+  font-weight: 500;
 }
 
 .link:hover {
   color: var(--primary-dark);
 }
 
-.containerImg img {
-  height: auto;
-  width: 100%;
-  max-width: 20rem;
-}
-
-.container p {
-  font-size: 1.5rem;
-}
-
-.cartInfo {
-  border-radius: 3rem;
-  background-color: var(--primary-light);
-  color: var(--primary-contrast-dark);
-  padding: 2rem;
-  font-size: 3rem;
-  font-weight: bold;
-  text-align: center;
-}
-
-.cartIcon {
-  position: relative;
-  display: inline-block;
-}
-
-.cartCount {
-  position: absolute;
-  top: -0.8rem;
-  right: -2rem;
-  font-size: 1.5rem;
-  border-radius: 1rem;
-  background-color: var(--primary-dark);
-  color: var(--gray-100);
-  padding: 0.2rem 0.6rem;
-  font-weight: bold;
-  z-index: 1;
-}
-
 .welcomeMessage {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   color: var(--text);
-  margin-right: 1rem;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .welcomeMessage:hover {
   text-decoration: underline;
 }
 
+/* --- ÍCONES E CARRINHO --- */
 .adminIcon {
   display: flex;
   align-items: center;
@@ -95,10 +75,90 @@
   color: var(--text);
   transition: transform 0.3s ease, color 0.3s;
   cursor: pointer;
-  margin-right: 1rem;
 }
 
 .adminIcon:hover {
   color: var(--primary-dark);
-  transform: rotate(90deg); /* Faz a engrenagem girar no hover */
+  transform: rotate(90deg);
+}
+
+.cartIcon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cartCount {
+  position: absolute;
+  top: -1rem;
+  right: -1.2rem;
+  font-size: 1.2rem;
+  border-radius: 50%; /* Deixa redondinho */
+  background-color: var(--primary-dark);
+  color: var(--gray-100);
+  padding: 0.4rem 0.7rem;
+  font-weight: bold;
+  z-index: 1;
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+/* --- RESPONSIVIDADE (TABLET & CELULAR) --- */
+
+/* TABLETS (Até 1024px) */
+@media (max-width: 1024px) {
+  .container {
+    height: 12rem;
+    padding: 0 3%;
+  }
+  
+  .actions {
+    gap: 1.5rem;
+  }
+}
+
+/* CELULARES (Até 768px) */
+@media (max-width: 768px) {
+  .container {
+    height: 10rem; /* Reduz altura para não "comer" a tela */
+    padding: 0 2rem;
+    gap: 1rem;
+  }
+
+  /* Ajusta o texto de boas-vindas para sumir ou diminuir se necessário */
+  .welcomeMessage {
+    display: none; /* Geralmente escondemos o "Bem-vindo, fulano" em telas muito pequenas */
+  }
+
+  .actions {
+    gap: 1.2rem;
+  }
+
+  .link {
+    font-size: 1.5rem;
+  }
+
+  .container h1 {
+    font-size: 2.2rem;
+  }
+  
+  /* Se tiver uma imagem de logo no header, ela diminui no mobile */
+  .containerImg img {
+    max-width: 8rem;
+  }
+}
+
+/* CELULARES PEQUENOS (Até 480px) */
+@media (max-width: 480px) {
+  .container {
+    height: 8rem;
+  }
+  
+  .container h1 {
+    font-size: 1.8rem;
+  }
+  
+  .actions {
+    gap: 0.8rem;
+  }
 }

@@ -1,45 +1,64 @@
+/* --- PRODUCT CARD (UNIDADE) --- */
 .productCard {
   border: 0.25rem solid var(--primary);
-  border-radius: 5rem;
+  border-radius: 3rem; /* Reduzi de 5rem para 3rem para não "comer" muito espaço interno no mobile */
   padding: 2rem;
   text-align: center;
   background-color: var(--gray-100);
-  /* width: 40rem; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.2s ease;
+  height: 100%; /* Garante que todos os cards na linha tenham o mesmo tamanho */
+}
+
+.productCard:hover {
+  transform: translateY(-5px);
 }
 
 .productImage {
   width: 100%;
-  max-width: 30rem;
-  border-radius: 0.5rem;
+  max-width: 25rem; /* Ajuste leve para harmonia visual */
+  height: 20rem; /* Altura fixa para manter o grid alinhado */
+  object-fit: contain; /* Garante que a imagem não estique */
+  border-radius: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .productTitle {
-  font-size: 3rem;
+  font-size: clamp(1.8rem, 4vw, 2.8rem); /* Fonte dinâmica */
   font-weight: bold;
   margin: 0.5rem 0;
   color: purple;
+  line-height: 1.2;
 }
 
 .productDescription {
-  font-size: 2rem;
+  font-size: 1.6rem; /* Ajustado de 2rem (que é muito grande para descrição no mobile) */
   color: var(--primary-dark);
+  margin-bottom: 1rem;
 }
 
 .productPrice {
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: bold;
-  margin: 2rem 0;
+  margin: 1.5rem 0;
   color: var(--primary);
 }
 
+/* --- BOTÕES E BADGES --- */
 .productButton {
   background-color: var(--primary);
   color: var(--gray-900);
   border: none;
-  padding: 1rem 2rem;
+  padding: 1.2rem 2.5rem;
   border-radius: 1rem;
   cursor: pointer;
-  font-size: 2rem;
+  font-size: 1.8rem;
+  font-weight: bold;
+  width: 100%; /* Botão ocupa a largura total do card */
+  transition: background-color 0.2s;
 }
 
 .productButton:hover {
@@ -51,16 +70,49 @@
   color: #666666 !important;
   cursor: not-allowed;
   border: none;
-  padding: 10px;
+  padding: 1.2rem;
   width: 100%;
   font-weight: bold;
+  border-radius: 1rem;
+  font-size: 1.6rem;
 }
 
 .badgeInfo {
-  background-color: #e8f5e9; /* Um verdinho leve estilo IF */
+  background-color: #e8f5e9;
   color: #2e7d32;
-  padding: 5px 10px;
-  border-radius: 4px;
-  margin: 10px 0;
-  font-size: 0.9rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  margin: 1rem 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* --- AJUSTES DE RESPONSIVIDADE ESPECÍFICOS --- */
+
+@media (max-width: 768px) {
+  .productCard {
+    border-radius: 2rem;
+    padding: 1.5rem;
+  }
+
+  .productImage {
+    max-width: 100%;
+    height: 18rem;
+  }
+
+  .productTitle {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .productPrice {
+    font-size: 1.8rem;
+  }
+  
+  .productButton {
+    font-size: 1.6rem;
+    padding: 1rem;
+  }
 }
